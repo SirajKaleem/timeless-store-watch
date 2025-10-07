@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeless Elegance - Luxury Watches</title>
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #d4af37;
+            --light: #f8f9fa;
+            --dark: #333;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            background-color: var(--primary);
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            color: var(--light);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+        }
+        
+        .navbar a {
+            color: var(--light);
+            text-align: center;
+            padding: 16px 20px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .navbar a:hover {
+            background-color: #3a3a3a;
+            color: var(--secondary);
+        }
+        
+        /* Header Section */
+        .header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            letter-spacing: 2px;
+            color: var(--light);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 20px auto;
+            line-height: 1.6;
+        }
+        
+        h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Promo Banner */
+        .promo-banner {
+            background: linear-gradient(135deg, var(--secondary), #b8941f);
+            color: var(--primary);
+            text-align: center;
+            padding: 15px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Watch Gallery */
+        .watch-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .watch-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .watch-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .watch-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .watch-info {
+            padding: 15px;
+        }
+        
+        .watch-info h3 {
+            margin: 10px 0;
+            color: var(--primary);
+        }
+        
+        .watch-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .price {
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+        
+        /* Top Rated Section */
+        .top-rated-section {
+            margin: 50px 0;
+        }
+        
+        .top-rated-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .top-rated-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .top-rated-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .top-rated-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .top-rated-info {
+            padding: 20px;
+        }
+        
+        .top-rated-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            background-color: #f8f9fa;
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .stars {
+            color: #ffc107;
+        }
+        
+        .top-rated-description {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .top-rated-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .reviews-section {
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        
+        .review {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .review:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .reviewer-name {
+            font-weight: 500;
+            color: var(--primary);
+        }
+        
+        .review-text {
+            color: var(--dark);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-top: 5px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--light);
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #b8941f;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                padding: 10px;
+            }
+            
+            .nav-links {
+                width: 100%;
+                justify-content: space-around;
+                margin-top: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .top-rated-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">TIMELESS<span>ELEGANCE</span></a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#collection">Collection</a>
+                <a href="#top-rated">Top Rated</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <div class="header" id="home">
+        <h1>TIMELESS ELEGANCE</h1>
+        <p>Discover our exquisite collection of luxury timepieces that blend precision engineering with sophisticated design.</p>
+        <a href="#collection" class="btn">View Collection</a>
+    </div>
+
+    <div class="container">
+        <!-- Promo Banner -->
+        <div class="promo-banner">
+            🎉 Special Offer: Get 20% OFF on your first purchase! Use code: FIRST20 🎉
+        </div>
+
+        <!-- Collection Section -->
+        <h2 id="collection">Our Collection</h2>
+        <div class="watch-gallery">
+            <div class="watch-item">
+                <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Classic Luxury Watch">
+                <div class="watch-info">
+                    <h3>Classic Heritage</h3>
+                    <p>Timeless design with automatic movement</p>
+                    <div class="price">$2,850</div>
+                </div>
+            </div>
+            <div class="watch-item">
+                <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Aviator Watch">
+                <div class="watch-info">
+                    <h3>Skyline Aviator</h3>
+                    <p>Pilot watch with chronograph and GMT function</p>
+                    <div class="price">$2,450</div>
+                </div>
+            </div>
+            <div class="watch-item">
+                <img src="https://images.unsplash.com/photo-1526045431048-f857369baa09?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Diver's Watch">
+                <div class="watch-info">
+                    <h3>Professional Diver</h3>
+                    <p>Water-resistant to 300m with luminous markers</p>
+                    <div class="price">$3,200</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Rated Section -->
+        <div class="top-rated-section" id="top-rated">
+            <h2>Top Rated Watches</h2>
+            <p>Discover our best-selling timepieces loved by customers worldwide.</p>
+            
+            <div class="top-rated-grid">
+                <!-- Top Rated Watch 1 -->
+                <div class="top-rated-item">
+                    <img src="https://images.unsplash.com/photo-1542496658-e33a6d0d50b6?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Swiss Masterpiece" class="top-rated-image">
+                    <div class="top-rated-info">
+                        <h3 class="top-rated-title">Swiss Masterpiece</h3>
+                        <div class="rating">
+                            <span class="stars">★★★★★</span> 4.9/5
+                        </div>
+                        <p class="top-rated-description">Swiss automatic movement with 72-hour power reserve and sapphire crystal.</p>
+                        <div class="top-rated-price">$5,200</div>
+                        
+                        <div class="reviews-section">
+                            <h4>Customer Reviews</h4>
+                            <div class="review">
+                                <div class="reviewer-name">Michael T.</div>
+                                <div class="review-text">
+                                    Absolutely stunning timepiece. The craftsmanship is exceptional!
+                                </div>
+                            </div>
+                            <div class="review">
+                                <div class="reviewer-name">Sarah J.</div>
+                                <div class="review-text">
+                                    I've owned many luxury watches, but this one stands out.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Top Rated Watch 2 -->
+                <div class="top-rated-item">
+                    <img src="https://images.unsplash.com/photo-1551816230-ef5deaed4a26?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Heritage Chronometer" class="top-rated-image">
+                    <div class="top-rated-info">
+                        <h3 class="top-rated-title">Heritage Chronometer</h3>
+                        <div class="rating">
+                            <span class="stars">★★★★★</span> 4.8/5
+                        </div>
+                        <p class="top-rated-description">COSC certified chronometer with vintage-inspired design.</p>
+                        <div class="top-rated-price">$3,750</div>
+                        
+                        <div class="reviews-section">
+                            <h4>Customer Reviews</h4>
+                            <div class="review">
+                                <div class="reviewer-name">Robert L.</div>
+                                <div class="review-text">
+                                    The perfect blend of classic design and modern precision.
+                                </div>
+                            </div>
+                            <div class="review">
+                                <div class="reviewer-name">Jennifer K.</div>
+                                <div class="review-text">
+                                    Bought this for my husband's anniversary. He loves it!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Top Rated Watch 3 -->
+                <div class="top-rated-item">
+                    <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Grand Complication" class="top-rated-image">
+                    <div class="top-rated-info">
+                        <h3 class="top-rated-title">Grand Complication</h3>
+                        <div class="rating">
+                            <span class="stars">★★★★★</span> 5.0/5
+                        </div>
+                        <p class="top-rated-description">Masterpiece with perpetual calendar and moon phase.</p>
+                        <div class="top-rated-price">$18,500</div>
+                        
+                        <div class="reviews-section">
+                            <h4>Customer Reviews</h4>
+                            <div class="review">
+                                <div class="reviewer-name">Alexander P.</div>
+                                <div class="review-text">
+                                    This is not just a watch, it's a work of art.
+                                </div>
+                            </div>
+                            <div class="review">
+                                <div class="reviewer-name">David R.</div>
+                                <div class="review-text">
+                                    The pinnacle of watchmaking. A true heirloom piece.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <h2 id="contact">Contact Us</h2>
+        <div class="contact-info">
+            <p>Visit our flagship store or contact us for personalized consultations:</p>
+            <p><strong>Address:</strong> 123 Luxury Avenue, Prestige District, NY 10001</p>
+            <p><strong>Email:</strong> <a href="mailto:info@timelesselegance.com">info@timelesselegance.com</a></p>
+            <p><strong>Phone:</strong> +1 (212) 555-7890</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Timeless Elegance - Luxury Watches. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>
